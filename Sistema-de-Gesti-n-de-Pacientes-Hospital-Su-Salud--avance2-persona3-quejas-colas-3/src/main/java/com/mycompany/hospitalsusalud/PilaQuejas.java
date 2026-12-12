@@ -1,18 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.hospitalsusalud;
 
 /**
- *
- * @author vvictogo
+ * Pila de quejas. Hereda de Pila (PilaDinamica vista en clase) y reutiliza
+ * apilar e imprimirPila; agrega una consulta de la queja mas reciente.
  */
 public class PilaQuejas extends Pila {
+
     /** Crea una pila de quejas vacia. */
     public PilaQuejas() {
         super();
     }
-}
-    
 
+    /** @return la queja mas reciente o null si no hay quejas */
+    public Queja ultimaQueja() {
+        NodoQueja cima = retornaCima();
+        return cima == null ? null : cima.getDato();
+    }
+}

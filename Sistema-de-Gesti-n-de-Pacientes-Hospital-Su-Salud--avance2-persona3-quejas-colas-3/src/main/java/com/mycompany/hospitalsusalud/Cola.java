@@ -12,6 +12,7 @@ public class Cola {
     private Nodo frente; // Referencia que apunta al primer elemento de la cola
     private Nodo fin; 
 
+    /** Constructor de Cola. */
     public Cola() {
         this.frente = null;
         this.fin=null;
@@ -19,15 +20,21 @@ public class Cola {
 
     }
 
+    /** @return frente */
     public Nodo getFrente() {
         return frente;
     }
 
+    /** @return fin */
     public Nodo getFin() {
         return fin;
     }
 
 
+    /**
+     * Agrega un paciente al final de la cola.
+     * @param paciente paciente a encolar
+     */
     public void encolar (Pacientes paciente){
 
         Nodo nuevoNodo =  new Nodo(paciente);
@@ -42,6 +49,11 @@ public class Cola {
         }
     }
 
+    /**
+     * Retira el paciente del frente.
+     * @return paciente retirado
+     * @throws Exception si la cola esta vacia
+     */
     public Pacientes desencolar() throws Exception{
 
 
@@ -60,22 +72,22 @@ public class Cola {
         return antiguoFrente;
 
     }
+    /** @return true si la estructura esta vacia */
     public boolean estaVacia(){
         return frente == null;
     }
-    public void imprimirCola(){
-        if (this.estaVacia()){
-            System.out.println("La cola esta vacia. ");
+    /** Imprime las fichas pendientes de la cola en orden FIFO. */
+    public void imprimirCola() {
+        if (this.estaVacia()) {
+            System.out.println("La cola esta vacia.");
             return;
         }
         Nodo actual = frente;
-
-        while(actual != null){
-            System.out.print(actual.getPaciente().getNumeroFicha()+ " - " +
-            actual.getPaciente().getNombre() + " - " + actual.getPaciente().getCedula() );
+        while (actual != null) {
+            System.out.println(actual.getPaciente().getNumeroFicha() + " - "
+                    + actual.getPaciente().getNombre() + " - "
+                    + actual.getPaciente().getCedula());
             actual = actual.getSiguiente();
-            System.out.println();
-
         }
         System.out.println();
     }
@@ -116,4 +128,8 @@ public class Cola {
         }
         return null;
     }
+    /** Asigna frente. */
+    public void setFrente(Nodo frente) { this.frente = frente; }
+    /** Asigna fin. */
+    public void setFin(Nodo fin) { this.fin = fin; }
 }

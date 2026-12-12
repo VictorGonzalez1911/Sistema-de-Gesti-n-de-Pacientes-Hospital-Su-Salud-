@@ -7,7 +7,7 @@ import java.util.Date;
  * Funcionalidad revisada para el Avance 2, Persona 3.
  */
 public class GestionQuejas {
-    private final Pila quejas;
+    private Pila quejas;
 
     /** Inicializa la pila de quejas vacia. */
     public GestionQuejas() {
@@ -41,8 +41,8 @@ public class GestionQuejas {
         Queja queja = new Queja(paciente.getNumeroFicha(), paciente.getNombre(),
                 paciente.getCedula(), motivo.trim(), new Date());
         quejas.apilar(queja);
-        return "El paciente " + paciente.getNombre() + " (ficha " + paciente.getNumeroFicha()
-                + ") abandono la cola. Queja registrada.";
+        return "Ficha # " + paciente.getNumeroFicha() + " con cédula " + paciente.getCedula()
+                + " abandona la cola sin ser atendido(a). Queja registrada.";
     }
 
     /** Imprime las quejas desde la mas reciente hasta la mas antigua. */
@@ -57,4 +57,6 @@ public class GestionQuejas {
     public Pila getQuejas() {
         return quejas;
     }
+    /** Asigna quejas. */
+    public void setQuejas(Pila quejas) { this.quejas = quejas; }
 }
